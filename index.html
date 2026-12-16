@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="winter" data-theme-effects="snow">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Play and create in a digital sandbox, customize a character, socialize with other players, and more. On Polytoria, the only limit is your imagination.">
+		<meta name="theme-color" content="#252525" />
+		<meta property="og:url" content="https://polytoria.com">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Polytoria">
+		<meta property="og:description" content="Play and create in a digital sandbox, customize a character, socialize with other players, and more. On Polytoria, the only limit is your imagination.">
+		<meta property="og:image" content="https://cdn.polytoria.com/static/landing-bg-DWd51sIN.png">
+		<meta property="twitter:domain" content="polytoria.com">
+		<meta property="twitter:url" content="https://polytoria.com">
+		<meta name="twitter:title" content="Polytoria">
+		<meta name="twitter:description" content="Play and create in a digital sandbox, customize a character, socialize with other players, and more. On Polytoria, the only limit is your imagination.">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="msapplication-TileColor" content="#da532c">
+		<meta name="msapplication-config" content="https://cdn.polytoria.com/static/browserconfig-CPQDR5Kq.xml">
+
+		<title>Worlds - Polytoria</title>
+
+		<link rel="preload" href="https://cdn.polytoria.com/static/app-D6q3t9-K.css" as="style">
+		<link href="https://cdn.polytoria.com/static/app-D6q3t9-K.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v7.2.0/css/pro.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<link rel="apple-touch-icon" sizes="180x180" href="https://cdn.polytoria.com/static/apple-touch-icon-DXFTV0gM.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="https://cdn.polytoria.com/static/favicon-32x32-h8Ty6cGZ.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="https://cdn.polytoria.com/static/favicon-16x16-DUY-l_6n.png">
+		<link rel="manifest" href="https://cdn.polytoria.com/static/site-DvG5xvhO.webmanifest">
+		<link rel="mask-icon" href="https://cdn.polytoria.com/static/safari-pinned-tab-DWE9-QyI.svg" color="#5bbad5">
+		<link rel="shortcut icon" href="https://cdn.polytoria.com/static/favicon-CcgCPYdv.ico">
+
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-0WH2SEP7C8"></script>
+		<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-0WH2SEP7C8');
+		</script>
+
+		<script>
+		window.__POSTHOG_CONFIG__ = {
+			apiKey: 'phc_BcfrXa6SGWkXsdNwYLaYyerHnVacxygSQxF8p4GwfEaX',
+			apiHost: 'https://eu.i.posthog.com'
+		};
+		</script>
+
+		<link rel="preconnect" href="https://cdn.polytoria.com">
+		<link rel="dns-prefetch" href="https://js.stripe.com">
+		<link rel="dns-prefetch" href="https://js.hcaptcha.com">
+		<link rel="dns-prefetch" href="https://challenges.cloudflare.com">
+
+		<script src="https://js.stripe.com/v3/"></script>
+		<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+		<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/latest/TweenMax.min.js"></script>
+		<script src="https://unpkg.com/@rive-app/canvas"></script>
+		<script type="module">
+			window.isMobile = function () {
+				return window.matchMedia('(max-width: 767.98px)').matches;
+			};
+		</script>
+		<link rel="modulepreload" href="https://cdn.polytoria.com/static/app-DPqcheCM.js"/>
+<link rel="modulepreload" href="https://cdn.polytoria.com/static/index-C0Zqfgkc.js"/>
+<script type="module" src="https://cdn.polytoria.com/static/app-DPqcheCM.js"></script>
+		<script type="module" src="https://cdn.polytoria.com/static/confetti-BVvpa4bi.js"></script>
+		<script type="module" src="https://cdn.polytoria.com/static/theme-effects-Baqc6ee0.js"></script>
+
+		<style>
+			.newyear-card {
+				border-radius: 16px;
+				height: 160px;
+				position: relative;
+				background-image: url('https://cdn.polytoria.com/static/newyear-bg-CzJR9VsZ.svg');
+				background-size: cover;
+				background-position: center;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				overflow: hidden;
+			}
+
+			.newyear-card .txt {
+				z-index: 20;
+				animation: floaty 5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+			}
+
+			@keyframes floaty {
+				0% {
+					transform: translateY(0);
+				}
+
+				50% {
+					transform: translateY(5px);
+				}
+
+				100% {
+					transform: translateY(0);
+				}
+			}
+
+			.fw {
+				position: absolute;
+			}
+		</style>
+
+		<script type="module">
+
+			function imgError(i) {
+				//TODO: this is currently broken
+
+				/*if (i.classList.contains('rounded-circle')) i.src = ' data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAQtJREFUeJzt1rENwkAQRFFXQg1klEBKD1AaGRVQHUhgS0YisMTO/V12Rrp8/wssT5PneZ7neepdb/fHlkffGbqt0X+H8Wt4WYjo8DIQ6vDUEKPjUyFQ8SkQ6HgUgY5GEehYHIEORQHoSByBDkQB6DgcgQ5DARSH7vanj5cawQCdARTxaoBQBAMYwAAGMIABDGCAtgAqhDK/wgYQAShfOEAlBEm8AYogSOOjAQ7H8/wur1cCIBIhGmBIvAbg/coARCFEAgyNj0SIeEh8FgQ0flnr+GWt49drG75e2/BvaxXf7jswOjgNCB2KQNBRGAYdgEHQB6MQ9JEoAn0cikAfhSLQx+AI9CEoAH0E/Z58R3hjtxjsAQAAAABJRU5ErkJggg==';
+				else i.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAALxJREFUeJzt1MsJwkAUhtFUYg3uBBsQXNmDYmXurCDdpJMI0YAIPgLJ3MF7fvj2c89imsbs4y7Xtq+h7f48BCDb4WOr9aF7DkBCgLEyENEHA3gPUAYi+mAA3wGWhYg+GMDvAMtARB8MYDrAvBDRBwOYOQAAANQF8Pp5AQAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfwYoHQAAAOoC2OyOj05DAPIC3AOQDaB0AAAAAAAAAIDpi3542OEAzCzDbsE7AyhW7KroAAAAAElFTkSuQmCC';
+
+				i.style.imageRendering = 'pixelated';*/
+			}
+
+			$(document).ready(() => {
+				$('img').one('error', () => {
+					imgError(this);
+				});
+			});
+		</script>
+	</head>
+
+	<body class="" data-fallback-image-uri="https://cdn.polytoria.com/static/broken-DalPsukj.png">
+		<script>
+			try {
+				localStorage.setItem('theme', 'auto');
+			} catch {}
+
+			window.syncThemeColor = () => {
+				const navColor = getComputedStyle(document.documentElement).getPropertyValue('--pt-nav-bg').trim();
+				document.querySelector('meta[name=theme-color]')?.setAttribute('content', navColor);
+			};
+			window.syncThemeColor();
+			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', window.syncThemeColor);
+		</script>
+		<form id="logoutForm" method="POST" action="/logout">
+			<input type='hidden' name='_csrf' value='yGHaqXlL-sOyRLjko-6lcIcRWBom4aQsNFJM'>
+		</form>
+		<div id="app">
+			<main>
+				<div class="container-fluid px-0" id="main-content">
+					<nav class="navbar  navbar-expand-lg navbar-light bg-navbar nav-topbar">
+						<div class="container-fluid">
+							<a style="z-index:2" class="navbar-brand" href="/"><img src="https://cdn.polytoria.com/static/icon-B17Jdbl0.svg" width="30"></a>
+							<button class="navbar-toggler px-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-supported-content" aria-controls="navbar-supported-content" aria-expanded="false" aria-label="Toggle navigation">
+								<span class="navbar-toggler-icon"></span>
+							</button>
+							<div class="collapse navbar-collapse" id="navbar-supported-content">
+								<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+									<li class="d-none d-lg-inline nav-item px-2">
+										<a class="nav-link" href="/places">
+											<i class="fad fa-planet-ringed me-1"></i>
+											<span class='d-none d-xl-inline'>Worlds</span>
+											<span class="badge border border-2 border-success text-success d-inline-block" style="vertical-align: middle; margin-left: 6px; margin-top: -2px"><i class="fas fa-user"></i> 80</span>
+										</a>
+									</li>
+									<li class="d-none d-lg-inline nav-item px-2">
+										<a class="nav-link" href="/store">
+											<i class="fad fa-shopping-cart me-1"></i>
+											<span class="d-none d-xl-inline">Store</span>
+										</a>
+									</li>
+									<li class="nav-item px-2">
+										<a class="nav-link" href="/guilds">
+											<i class="fad fa-shield-alt me-1"></i>
+											<span class="d-inline d-lg-none d-xl-inline">Guilds</span>
+										</a>
+									</li>
+									<li class="nav-item px-2">
+										<a class="nav-link" href="/users">
+											<i class="fad fa-users me-1"></i>
+											<span class="d-inline d-lg-none d-xl-inline">People</span>
+										</a>
+									</li>
+									<li class="nav-item px-2">
+										<a class="nav-link" href="/forum">
+											<i class="fad fa-messages me-1"></i>
+											<span class="d-inline d-lg-none d-xl-inline">Forum</span>
+										</a>
+									</li>
+									<li class="nav-item searchcont px-2" id="search-cont">
+										<div class="input-group nav-search">
+											<span class="input-group-text border-right-0 border pe-2" id="search-addon">
+												<i class="search-icon far fa-search text-muted"></i>
+												<button class="btn btn-danger" id="close-search-btn" style="display:none;">
+														<i class="fas fa-x"></i>
+												</button>
+											</span>
+											<input id="gsearch" tabindex="0" type="text" class="form-control border-left-0 border" placeholder="Search Polytoria..." aria-label="Search" aria-describedby="search-addon">
+											<div id="search-popup" style="display:none" class="search-popup">
+												<div id="search-highlight" class="d-none">
+													<small class="fw-bold text-muted px-3 mt-2 mb-1 d-block">Quick results</small>
+													<div id="highlight-results"></div>
+													<hr class="my-1">
+												</div>
+												<div class="search-item" data-searchurl="/users/global?q=%v" tabindex="1">
+													<i class="fad fa-users" style="font-size: 19px;vertical-align: middle;margin-bottom: 4px;margin-right: 8px;"></i>
+													Search people
+												</div>
+												<div class="search-item" data-searchurl="/places/search?search=%v" tabindex="2">
+													<i class="fad fa-planet-ringed" style="font-size: 19px;vertical-align: middle;margin-bottom: 4px;margin-right: 8px;"></i>
+													Search worlds
+												</div>
+												<div class="search-item" data-searchurl="/store?search=%v" tabindex="3">
+													<i class="fad fa-clothes-hanger" style="font-size: 19px;vertical-align: middle;margin-bottom: 4px;margin-right: 8px;"></i>
+													Search items
+												</div>
+												<div class="search-item" data-searchurl="/guilds?q=%v" tabindex="4">
+													<i class="fad fa-shield-alt" style="font-size: 19px;vertical-align: middle;margin-bottom: 4px;margin-right: 8px;"></i>
+													Search guilds
+												</div>
+												<div class="search-item" data-searchurl="/forum/search?q=%v" tabindex="5">
+													<i class="fad fa-messages" style="font-size: 19px;vertical-align: middle;margin-bottom: 4px;margin-right: 8px;"></i>
+													Search forum
+												</div>
+												<div class="search-item" data-searchurl="/library?search=%v" tabindex="6">
+													<i class="fad fa-object-group" style="font-size: 19px;vertical-align: middle;margin-bottom: 4px;margin-right: 8px;"></i>
+													Search creations
+												</div>
+
+												<script type="module">
+													$(document).ready(function(eOuter) {
+														function search(v) {
+															const dataurl = v.data('searchurl');
+															const searchValue = $('#gsearch').val();
+															window.location.href = dataurl.replace('%v', encodeURIComponent(searchValue));
+														}
+														let srchcont = $("#search-cont");
+
+														let top = srchcont.offset().top
+
+														let closeBtn = $("#close-search-btn");
+														const popup = $('#search-popup');
+														if (isMobile()) {
+															popup.css("top","60px")
+														}
+
+														let mobileSearchShown = false;
+														function showSearch() {
+															if (mobileSearchShown) return;
+															mobileSearchShown = true;
+															top = srchcont.offset().top;
+
+															setTimeout(function() {
+																closeBtn.fadeIn(200);
+																srchcont.addClass("active")
+																srchcont.css("position","absolute").css("top", top).css("min-height","100vh").animate({
+																	top: 0
+																}, 200);
+															},50);
+
+														}
+														function hideSearch() {
+															if (!mobileSearchShown) return;
+															mobileSearchShown = false;
+															closeBtn.fadeOut(100)
+															popup.fadeOut(100)
+
+															srchcont.css("min-height","0").animate({
+																top: top
+															}, 200, function() {
+																srchcont.css("position","relative").css("top", 0);
+																srchcont.removeClass("active")
+															});
+														}
+
+														$(window).resize(function() {
+															if (!isMobile()) {
+																if (mobileSearchShown) {
+																	hideSearch();
+																}
+															}
+														});
+
+														$('.search-item').on('click', function(eInner) {
+															search($(this));
+														});
+
+														closeBtn.click(function() {
+															if (isMobile())
+															hideSearch();
+														});
+
+														$('input#gsearch,.search-item').blur(function(eInner) {
+
+															if (event.relatedTarget === null || (event.relatedTarget !== null && !event.relatedTarget.classList.contains('search-item') && event.relatedTarget.id !== 'gsearch')) {
+																if (!isMobile())
+																	popup.fadeOut(100);
+															}
+														});
+
+														$('input#gsearch').on('keyup change focus', function(eInner) {
+															setTimeout(() => {
+																if ($(this).val().length > 0 && ((isMobile() && mobileSearchShown) || !isMobile())) {
+																		popup.fadeIn(100);
+																} else {
+																	popup.fadeOut(100);
+																}
+															}, isMobile ? 200 : 0);
+
+															if (isMobile())
+																showSearch();
+														});
+
+														/*
+														$('input#gsearch').on('input', async function() {
+															const searchValue = $(this).val();
+
+															if (searchValue.length > 0) {
+																const data = await axios.get('/api/search', {
+																	params: {
+																		q: searchValue
+																	}
+																});
+
+																const results = data.data;
+
+																$('#search-highlight').toggleClass('d-none', results.length === 0);
+																if (results.length > 0) {
+																	$('#highlight-results').empty();
+																	results.forEach((res) => {
+																		let url, thumbnail;
+																		switch (res.searchtype) {
+																			case 'user':
+																				url = `/users/${res.id}`;
+																				thumbnail = `https://cdn.polytoria.com/thumbnails/avatars/${res.image}-icon.png`;
+																				res.searchtype = 'player';
+																				break;
+																			case 'place':
+																				url = `/places/${res.id}`;
+																				thumbnail = res.image ? `https://cdn.polytoria.com/places/icons/${res.image}.png` : 'https://cdn.polytoria.com/static/dft1-xzU-zWxM.png';
+																				break;
+																			case 'asset':
+																				url = `/store/${res.id}`;
+																				thumbnail = `https://cdn.polytoria.com/thumbnails/assets/${res.image}.png`;
+																				break;
+																			case 'guild':
+																				url = `/guilds/${res.id}`;
+																				thumbnail = `https://cdn.polytoria.com/guilds/icons/${res.image}.png`;
+																				break;
+																		}
+																		res.searchtype = res.searchtype.charAt(0).toUpperCase() + res.searchtype.slice(1);
+																		const el = $(`<div class="search-item highlight" data-searchurl="${url}" tabindex="1">
+														<div class="row container">
+															<div class="col-auto p-0">
+																<img src="${thumbnail}" class="rounded" height="48">
+															</div>
+															<div class="col">
+																<div class="mt-1" style="line-height:1.1;">${res.name.escapeHTML()}</div>
+																<div class="text-muted"><small style="font-size:0.8em;">${res.searchtype}</small></div>
+															</div>
+														</div>
+													</div>`);
+																		el.on('click', function(eInner) {
+																			search($(this));
+																		});
+																		$('#highlight-results').append(el);
+																	})
+																}
+															}
+														});
+														*/
+
+														$('input#gsearch,.search-item').on('keydown', function(eInner) {
+															const keyValue = eInner.which;
+
+															if (keyValue === 13 && $(this).attr('id') !== 'gsearch') {
+																search($(this));
+															} else if (keyValue === 40 || keyValue === 38) {
+																eInner.preventDefault();
+																let tabindex = $(this).attr('tabindex');
+
+																if (keyValue === 40) {
+																	tabindex++;
+																} else {
+																	tabindex--;
+																}
+
+																$('[tabindex=' + tabindex + ']').focus();
+															} else {
+																$('input#gsearch').focus();
+															}
+														});
+													});
+												</script>
+											</div>
+										</div>
+									</li>
+								</ul>
+								<div class="d-none d-lg-flex">
+									<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+										<li class="nav-item">
+											<a class="nav-link px-3" href="/login">
+												<span>
+													<i class="fad fa-sign-in-alt me-1"></i>
+													Login
+												</span>
+											</a>
+										</li>
+										<li class="nav-item">
+											<a class="nav-link px-3" href="/register">
+												<span>
+													<i class="fad fa-user-plus me-1"></i>
+													Register
+												</span>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</nav>
+
+
+					<div style="min-height: 60vh;">
+						<div class="toast-container position-fixed d-none" style="z-index: 999; top: 15px; right: 15px;" id="toast-container">
+							<div class="toast border border-2" role="alert" aria-live="assertive" aria-atomic="true">
+								<div class="toast-body">
+									<div class="row">
+										<div class="col-auto pe-0">
+											<a href="#!" class="toast-user-url">
+												<img src="https://cdn.polytoria.com/thumbnails/avatars/0cd28bb96975b00983e2abfd935608e0ff52359da463fbba4d43f88238e180ea-icon.png" class="rounded-circle toast-user-avatar" height="48">
+											</a>
+										</div>
+										<div class="col toast-text pe-0">
+											<a href="#!" class="text-reset text-decoration-none">
+												Text
+											</a>
+										</div>
+										<div class="col-auto ps-2">
+											<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+
+
+<div id="games-carousel" class="carousel slide" data-bs-interval="3000" data-bs-ride="carousel">
+	<div style="position:absolute;left:0;top:0;background:black "></div>
+	<ol class="carousel-indicators">
+		<li data-bs-target="#games-carousel" data-bs-slide-to="0" class=" active"></li>
+		<li data-bs-target="#games-carousel" data-bs-slide-to="1" class=""></li>
+		<li data-bs-target="#games-carousel" data-bs-slide-to="2" class=""></li>	</ol>
+	<div class="carousel-inner">
+		<div class="carousel-item  active">
+			<div style="position:absolute;left:0;top:0;background:linear-gradient(#0000, #00000096);width: 100%;height: 100%;z-index: 1;"></div>
+			<a href="/places/12536">
+				<div style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://cdn.polytoria.com/thumbnails/places/featured/CYfw4SA8pqWk9-HzlOfH68dsbl_HvcuA.png');height: 400px;background-position: center;background-repeat: no-repeat;background-size: cover;">
+					<div class="carousel-caption" style="z-index:10">
+						<h1>
+							POLYRUINS
+						</h1>
+						<p class="text-truncate mb-0 small" style="opacity: 0.6; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical">By CarlLenn</p>
+						<p class="text-truncate" style="display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical">
+							A platformer game with special abilities to unlock!
+Inspired by CatsareCuter&#x27;s Polygrove, cratestuff&#x27;s Adventure Forward 1: The Blue Stars, and Maddy Thorson&#x27;s Celeste. This game is Porty approved.
+
+You can not unlock the double jump yet. You can use it during races if the room creator enables it. You do not keep the ability after the race ends. This will change in 2.0.0
+
+Large Language Models and AI in general is not used in the making of this game. It will never be used in my code, art, story, or even for brainstorming. Everything in this game is created by the paws of loving humans.
+
+Feel free to leave feedback!
+						</p>
+					</div>
+				</div>
+			</a>
+		</div>
+		<div class="carousel-item ">
+			<div style="position:absolute;left:0;top:0;background:linear-gradient(#0000, #00000096);width: 100%;height: 100%;z-index: 1;"></div>
+			<a href="/places/22695">
+				<div style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://cdn.polytoria.com/thumbnails/places/featured/O7usFvgLRBKPDRMXo1REl6Up2TZfLtCo.png');height: 400px;background-position: center;background-repeat: no-repeat;background-size: cover;">
+					<div class="carousel-caption" style="z-index:10">
+						<h1>
+							Unnatural Hazards Survival
+						</h1>
+						<p class="text-truncate mb-0 small" style="opacity: 0.6; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical">By RiIey</p>
+						<p class="text-truncate" style="display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical">
+							A hazard! It won&#x27;t wait for you so run around and pray it doesn&#x27;t catch you!
+Porty approved this game!
+
+Includes 25 different maps and 23 unique hazards selected randomly, feel free to suggest others in the comments section
+						</p>
+					</div>
+				</div>
+			</a>
+		</div>
+		<div class="carousel-item ">
+			<div style="position:absolute;left:0;top:0;background:linear-gradient(#0000, #00000096);width: 100%;height: 100%;z-index: 1;"></div>
+			<a href="/places/92061">
+				<div style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://cdn.polytoria.com/thumbnails/places/featured/cnBoKTXROU4jDL8gsSHcN7cTBveLzYyW.png');height: 400px;background-position: center;background-repeat: no-repeat;background-size: cover;">
+					<div class="carousel-caption" style="z-index:10">
+						<h1>
+							Candy Factory Tycoon!
+						</h1>
+						<p class="text-truncate mb-0 small" style="opacity: 0.6; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical">By BigRat</p>
+						<p class="text-truncate" style="display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical">
+							Welcome to Candy Factory Tycoon! You got a nice plot of land for an unbelievable discount, and now it&#x27;s time to collect! Create candy, sell it, level up, and build a bigger factory!
+Everything in this game, except the sound effects, was made by BigRat, unless mentioned otherwise in-game. This game is Porty approved.
+
+THIS GAME IS EARLY IN DEVELOPMENT AND WILL BE UPDATED WITH FURTHER PROGRESSION IN THE NEAR FUTURE!
+
+-- Update 8/3 --
+-Player teleporters, new settings, and settings now save on exit! Full changelog in the Discord server.
+
+-Planned Updates-
+*More items and progression features!
+
+Join our community Discord server! https://discord.gg/TwmzGE5xZ5
+						</p>
+					</div>
+				</div>
+			</a>
+		</div>	</div>
+
+	<a class="carousel-control-prev" href="#games-carousel" role="button" data-bs-slide="prev">
+		<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+		<span class="sr-only">Previous</span>
+	</a>
+
+	<a class="carousel-control-next" href="#games-carousel" role="button" data-bs-slide="next">
+		<span class="carousel-control-next-icon" aria-hidden="true"></span>
+		<span class="sr-only">Next</span>
+	</a>
+</div>
+<div class="card mcard force-mcard">
+	<div class="card-body p-1">
+		<div class="row m-auto" style="max-width:900px">
+			<div class="col">
+				<div class="input-group nav-search">
+					<span class="input-group-text border-right-0 border pe-1" id="search-addon">
+						<i class="far fa-search text-muted"></i>
+					</span>
+					<input type="text" class="form-control border-left-0 border" placeholder="Search Worlds..." aria-label="Search" aria-describedby="search-addon" id="search-input">
+				</div>
+			</div>
+			<div class="col-12 col-lg-auto px-lg-0">
+				<div class="input-group nav-search" style="min-width: 0px;">
+					<select class="form-select border-0" id="genre">
+						<option value="all" selected>All Genres</option>
+						<option value="adventure">Adventure</option>
+						<option value="building">Building</option>
+						<option value="competitive">Competitive</option>
+						<option value="creative">Creative</option>
+						<option value="fighting">Fighting</option>
+						<option value="funny">Funny</option>
+						<option value="hangout">Hangout</option>
+						<option value="horror">Horror</option>
+						<option value="medieval">Medieval</option>
+						<option value="parkour">Parkour</option>
+						<option value="puzzle">Puzzle</option>
+						<option value="racing">Racing</option>
+						<option value="roleplay">Roleplay</option>
+						<option value="sandbox">Sandbox</option>
+						<option value="showcase">Showcase</option>
+						<option value="simulator">Simulator</option>
+						<option value="sports">Sports</option>
+						<option value="strategy">Strategy</option>
+						<option value="survival">Survival</option>
+						<option value="techdemo">TechDemo</option>
+						<option value="trading">Trading</option>
+						<option value="tycoon">Tycoon</option>
+						<option value="western">Western</option>
+						<option value="other">Other</option>
+					</select>
+				</div>
+			</div>
+			<div class="col-12 col-lg-auto px-lg-0 ms-2">
+				<div class="input-group nav-search" style="min-width: 0px;">
+					<select class="form-select border-0" id="branch">
+						<option value="all" selected>All Versions</option>
+						<option value="stable">Stable</option>
+						<option value="beta">Beta</option>
+					</select>
+				</div>
+			</div>
+			<div class="col-12 col-lg-auto px-lg-0 ms-2">
+				<div class="input-group nav-search" style="min-width: 0px;">
+					<select class="form-select border-0" id="sort">
+						<option value="trending">Trending</option>
+						<option value="recommended">Recommended</option>
+						<option value="live">Live Now</option>
+						<option value="topThisWeek">Top This Week</option>
+						<option value="newAndRising">New & Rising</option>
+						<option value="rating">Top Rated</option>
+						<option value="updated">Recently Updated</option>
+						<option value="newest">Newest</option>
+					</select>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</div>
+<div style="max-width: 1840px" class="container px-0 py-0">
+	<div class="mt-lg-2 px-xl-5" id="places-container">
+	</div><lottie-player id="loading" src="https://cdn.polytoria.com/static/poly-brick-loading-DODwbFcG.json" background="transparent" speed="1" style="width: 100px; height: auto;display:none;margin:auto;" loop autoplay></lottie-player>
+
+</div>
+
+<script type="module">
+	let page = 1;
+	let loading = false;
+	let lastPage = false;
+
+	const icons = [
+		"https://cdn.polytoria.com/static/dft1-xzU-zWxM.png",
+		"https://cdn.polytoria.com/static/dft2-DBQ3ipQw.png",
+		"https://cdn.polytoria.com/static/dft3-BtyqU0FJ.png",
+		"https://cdn.polytoria.com/static/dft4-N_Ef3AQ6.png",
+		"https://cdn.polytoria.com/static/dft5-CRPCTPiv.png",
+		"https://cdn.polytoria.com/static/dft6-CKhz_MVp.png"
+	]
+
+	const loadPlaces = async (clear) => {
+		if (loading || lastPage) return;
+		loading = true;
+		$('#loading').show();
+		const data = await axios.get('/api/places', {
+			params: {
+				page: page,
+				search: $('#search-input').val(),
+				genre: $('#genre').val(),
+				sort: $('#sort').val(),
+				branch: $('#branch').val()
+			}
+		});
+
+		if (clear) {
+			$('#places-container').html('');
+		}
+
+		if (data.data.meta.nextPageURL === null) {
+			lastPage = true;
+		}
+
+		data.data.data.forEach(place => {
+			const rating = place.rating === null ? `<span class="text-muted mx-1">
+				<i class="fas fa-thumbs-up"></i> -
+		</span>` : `<span class="mx-1" style="color: hsl(${place.rating * 120}, 55.3%, 57.1%);">
+			<i class="fas fa-thumbs-up"></i> ${Math.round(place.rating * 100)}%
+		</span>`;
+
+			const isEvent = place.placeType === 'event';
+			const eventIndicator = isEvent ? `<div class="event-indication text-white">
+					EVENT
+				</div>` : '';
+			const iconUrl = place.iconUrl.includes('placeholders') ? icons[place.id % icons.length] : place.iconUrl;
+			$('#places-container').append(`<a href="/places/:id">
+		${isEvent ? `<div class="event-card">` : ''}
+			<div class="mcard card place-card${!place.isLegacy ? ' twopointo-demo-place' : ''} mb-2 me-2" style="text-align: left !important;">
+				<div class="card-body">
+					<img src="${iconUrl}" class="place-card-image">
+					<div class="flex-grow-1 mx-2 mx-lg-1">
+						<div class="mt-2 mb-1 place-card-title">
+							<i class="text-muted fas fa-${place.genreIcon}"></i> ${place.name.escapeHTML()}
+						</div>
+						<div class="place-card-details">
+							<span class="text-muted mx-e">
+								<i class="fas fa-user"></i> ${place.playing}
+							</span>
+							${rating}
+						</div>
+					</div>
+				</div>
+				${eventIndicator}
+			</div>
+		${isEvent ? `</div>` : ''}
+	</a>`.replace(':id', place.id));
+		});
+
+		loading = false;
+		$('#loading').hide();
+	};
+
+	$(function() {
+		const search = new URLSearchParams(window.location.search).get('search');
+
+		if (search) {
+			$('#search-input').val(search);
+		}
+
+		loadPlaces();
+	});
+
+	$('#search-input').on('input', async () => {
+		page = 1;
+		lastPage = false;
+		await loadPlaces(true);
+	});
+
+	$('#genre').on('change', async () => {
+		page = 1;
+		lastPage = false;
+		await loadPlaces(true);
+	});
+
+	$('#branch').on('change', async () => {
+		page = 1;
+		lastPage = false;
+		await loadPlaces(true);
+	});
+
+	$('#sort').on('change', async () => {
+		page = 1;
+		lastPage = false;
+		await loadPlaces(true);
+	});
+
+	$(window).scroll(function(){
+		if ($(window).scrollTop() + $(window).height() > $(document).height() - 500) {
+			if (!lastPage && !loading) {
+				page++;
+				loadPlaces();
+			}
+		}
+	});
+</script>
+
+
+
+						<div class="mobile-nav-bottom d-lg-none">
+							<a href="/login" class="btn btn-success btn-block">
+								<i class="fad fa-play me-1"></i>
+								Create a character
+							</a>
+							<a href="/login" class="btn btn-primary btn-block">
+								<i class="fad fa-sign-in-alt me-1"></i>
+								Sign in
+							</a>
+						</div>
+					</div>
+<div class="container-fluid">
+	<div class="footer-container my-md-5 pt-md-5 pt-4">
+		<div class="container">
+			<div class="row">
+				<div class="col-12 col-lg mb-4">
+					<img src="https://cdn.polytoria.com/static/logo-new-dark-DaD4Kml0.png" alt="Polytoria" width="150" class="img-light-invert mb-2"><br>
+					<small class="text-muted" title="Commit d86a01f">
+						web v2.3.14.8
+						(d86a01f)
+					</small>
+					<small class="d-block text-muted">&copy; 2019-2026</small>
+				</div>
+				<div class="col-6 col-lg">
+					<h6>Polytoria</h6>
+					<ul class="list-unstyled small">
+						<li><a class="text-muted text-decoration-none" href="/home">Home</a></li>
+						<li><a class="text-muted text-decoration-none" href="/places">Worlds</a></li>
+						<li><a class="text-muted text-decoration-none" href="/store">Store</a></li>
+						<li><a class="text-muted text-decoration-none" href="/forum">Forum</a></li>
+						<li><a class=" text-muted text-decoration-none" href="/users">People</a></li>
+					</ul>
+				</div>
+				<div class="col-6 col-lg">
+					<h6>About</h6>
+					<ul class="list-unstyled small">
+						<li><a class="text-muted text-decoration-none" href="mailto:help@polytoria.com">Support</a></li>
+						<li><a class="text-muted text-decoration-none" href="https://blog.polytoria.com/" target="_blank">Blog</a></li>
+						<li><a class="text-muted text-decoration-none" href="/legal/privacy">Privacy Policy</a></li>
+						<li><a class="text-muted text-decoration-none" href="/legal/terms">Terms of Service</a></li>
+						<li><a target="_blank" class="text-muted text-decoration-none" href="https://help.polytoria.com/s/d5hs6g5bhc6c75r795e0/community-information/d/d6fhi05bhc6c743b3k5g/creator-content-policy">Creator Content Policy</a></li>
+						<li><a target="_blank" class="text-muted text-decoration-none" href="/rules">Polytoria Rules</a></li>
+						<li><a class="text-muted text-decoration-none" href="#!" data-cc="c-settings">Cookie Settings</a></li>
+					</ul>
+				</div>
+				<div class="col-6 col-lg">
+					<h6>Social</h6>
+					<ul class="list-unstyled small">
+						<li><a class="text-muted text-decoration-none" href="https://discord.gg/8aue93NZBA" target="_blank"><i style="color: #5865F2" class="fa-brands fa-discord me-1"></i>Discord</a></li>
+						<li><a class="text-muted text-decoration-none" href="https://github.com/Polytoria" target="_blank"><i style="color: var(--pt-text-emphasis)" class="fa-brands fa-github me-1"></i>GitHub</a></li>
+						<li><a class="text-muted text-decoration-none" href="https://www.youtube.com/c/polytoria" target="_blank"><i style="color: #FF4444" class="fa-brands fa-youtube me-1"></i>YouTube</a></li>
+						<li><a class="text-muted text-decoration-none" href="https://reddit.com/r/polytoria" target="_blank"><i style="color: #FF4500" class="fa-brands fa-reddit me-1"></i>r/Polytoria</a></li>
+						<li><a class="text-muted text-decoration-none" href="https://x.com/PolytoriaGame" target="_blank"><i style="color: var(--pt-text-emphasis)" class="fa-brands fa-x-twitter me-1"></i>@polytoriagame on X</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+				</div>
+			</main>
+		</div>
+
+		<script type="module" src="https://cdn.polytoria.com/static/global-DuK5PMz_.js"></script>
+
+		<script type="module">
+			$(function() {
+				$(".notifications-toggle").on("click", function () {
+					$("#notifications-popup").fadeToggle(200);
+					$("#notifications-popup").scrollTop(0);
+
+					$(".unread-indicator").remove();
+					$(".notifications-toggle").css("opacity", "0.6").find(".fa-bell-on").removeClass("fa-bell-on").addClass("fa-bell").removeClass("fas").addClass("far");
+					axios.post('/my/notifications/acknowledge');
+				});
+				window.addEventListener("click", function (e) {
+					if (!e.target.closest("#notifications-popup") && !e.target.closest(".notifications-toggle")) {
+						$("#notifications-popup").fadeOut(200);
+					}
+				});
+				window.acknowledgeNotification = (notificationID) => {
+					axios.post('/api/settings/acknowledge', {
+						acknowledgement: notificationID
+					});
+				}
+
+				window.setNewsletterConsent = (subscribed) => {
+					axios.post('/api/settings/newsletter-consent', {
+						subscribed: subscribed
+					});
+				}
+
+				window.readAllNotifications = () => {
+					$(".notification-item").each(function () {
+						$(this).removeClass("unread");
+					});
+
+					$(".unread-indicator").remove();
+					$(".notifications-toggle").css("opacity", "0.6").find(".fa-bell-on").removeClass("fa-bell-on").addClass("fa-bell").removeClass("fas").addClass("far");
+
+					axios.post('/api/settings/notifications/read-all', {
+					});
+				}
+
+			})
+		</script>
+
+		<script type="module">
+			const downloadPlatforms = {
+				windows: {
+					label: 'Windows',
+					icon: 'fa-windows',
+					downloadUrl: '/places/download/windows'
+				},
+				macOS: {
+					label: 'macOS',
+					icon: 'fa-apple',
+					downloadUrl: '/places/download/macOS'
+				},
+				linux: {
+					label: 'Linux',
+					icon: 'fa-linux',
+					downloadUrl: '/places/download/linux'
+				}
+			};
+
+			const getUserPlatform = () => {
+				const ua = (navigator.userAgent || '').toLowerCase();
+				const platform = (navigator.platform || '').toLowerCase();
+
+				if (platform.includes('mac') || ua.includes('mac os') || ua.includes('macintosh')) {
+					return 'macOS';
+				}
+
+				if (platform.includes('linux') || (ua.includes('linux') && !ua.includes('android'))) {
+					return 'linux';
+				}
+
+				return 'windows';
+			};
+
+			const showDownloadModal = ({mode, token, placeID} = {}) => {
+				const platform = getUserPlatform();
+				const {label, icon, downloadUrl} = downloadPlatforms[platform];
+
+				window.posthogCapture('download_modal_shown', {place_id: placeID, detected_platform: platform});
+
+				Swal.fire({
+					html: `<img src='https://cdn.polytoria.com/static/icon-B17Jdbl0.svg' width="72" height="72" class="mb-3">
+					<h3>Download Polytoria</h3>
+					<p>Polytoria must be installed before you can play this world!</p>
+					<div class="mb-1">
+						<a href="${downloadUrl}" class="btn btn-success btn-lg" id="polytoria-download-primary">
+							<i class="fab ${icon} me-2"></i> Download for ${label}
+						</a>
+					</div>
+					<a id="polytoria-download-all" href="/download" target="_blank" rel="noopener" class="text-muted" style="font-size: 0.8rem">Not on ${label}? See all downloads</a>`,
+					showCloseButton: true,
+					showConfirmButton: true,
+					showCancelButton: true,
+					cancelButtonText: 'Not now',
+					confirmButtonText: 'Play',
+					confirmButtonColor: '#4fe883',
+					allowOutsideClick: false,
+					allowEscapeKey: false,
+					didOpen: () => {
+						document.getElementById('polytoria-download-primary')?.addEventListener('click', () => {
+							window.posthogCapture('download_clicked', {place_id: placeID, detected_platform: platform, download_platform: platform, download_source: 'join_modal_detected_platform'});
+						});
+					}
+				}).then((result) => {
+					if (result.isConfirmed && mode && token) {
+						window.posthogCapture('place_install_play_clicked', {place_id: placeID, detected_platform: platform});
+						startLauncher(mode, token, placeID);
+						return;
+					}
+
+					if (result.isDismissed) {
+						let dismissMethod = 'other';
+
+						if (result.dismiss === Swal.DismissReason.cancel) {
+							dismissMethod = 'not_now';
+						} else if (result.dismiss === Swal.DismissReason.close) {
+							dismissMethod = 'close';
+						} else if (result.dismiss === Swal.DismissReason.backdrop) {
+							dismissMethod = 'backdrop';
+						} else if (result.dismiss === Swal.DismissReason.esc) {
+							dismissMethod = 'esc';
+						}
+
+						window.posthogCapture('place_install_prompt_dismissed', {place_id: placeID, detected_platform: platform, dismiss_method: dismissMethod});
+					}
+				});
+			};
+
+			let launcherOpened = false;
+
+			const markLauncherOpened = () => {
+				launcherOpened = true;
+			};
+
+			window.launcherMode = (type, branch) => (branch && branch !== 'stable' ? type + branch : type);
+
+			const startLauncher = (mode, token, placeID) => {
+				launcherOpened = false;
+				window.open(`polytoria://${mode}/${token}`, '_self');
+
+				setTimeout(async () => {
+					try {
+						const {data} = await axios.post('/api/places/launched', {
+							token
+						});
+
+						if (data.hasLaunched !== true) {
+							window.posthogCapture('place_join_launch_failed', {place_id: placeID});
+							showDownloadModal({mode, token, placeID});
+						}
+					} catch (error) {
+						console.error('Error while checking if launcher launched:', error);
+					}
+				}, 4000);
+			};
+
+			window.joinPlace = async ({placeID, serverID = null, branch = undefined, button = null}) => {
+				const joinButton = button ? $(button) : null;
+				const originalButtonHtml = joinButton?.html();
+
+				window.posthogCapture('place_join_clicked', {place_id: placeID});
+
+				if (joinButton) {
+					joinButton.attr('disabled', true);
+					joinButton.html('<i class="fas fa-spinner fa-spin"></i>');
+				}
+
+				try {
+					const {data} = await axios.post('/api/places/join', {
+						placeID,
+						...(serverID ? {serverID} : {}),
+						...(branch === undefined ? {} : {branch})
+					});
+
+					if (data.success !== true) {
+						throw new Error(data.message);
+					}
+
+					gtag('event', 'join_place', {
+						'event_category': 'places',
+						'event_label': 'join_place',
+						'place_id': placeID,
+						'value': 1
+					});
+
+					window.posthogCapture('place_join_succeeded', {place_id: placeID, server_id: serverID});
+
+					startLauncher(window.launcherMode('client', data.branch), data.token, placeID);
+				} catch (error) {
+					const message = error.response?.data ? window.parseApiError(error.response.data) : error instanceof Error ? error.message : window.parseApiError(error);
+
+					Swal.fire({
+						icon: 'error',
+						title: 'Error',
+						text: message
+					});
+				} finally {
+					if (joinButton) {
+						setTimeout(() => {
+							joinButton.attr('disabled', false);
+							joinButton.html(originalButtonHtml);
+						}, 3000);
+					}
+				}
+			};
+		</script>
+	</body>
+</html>
